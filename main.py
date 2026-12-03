@@ -1,35 +1,22 @@
-def stepin(x, n):
-  if n == 0:
-    return 1
+import time
 
-  if n < 0:
-    return 1 / stepin(x, -n)
+N = 10_000_000
+data_list = list(range(N))
+data_set = set(data_list)
 
-  polovina = stepin(x, n // 2)
+# Шукаємо елемент, якого точно немає (найгірший випадок для списку)
+target = -1
 
-  if n % 2 == 0:
-    return polovina * polovina
-  else:
-    return x * polovina * polovina
+# Замір часу для list
+start = time.perf_counter()
+found_in_list = target in data_list
+time_list = time.perf_counter() - start
 
+# Замір часу для set
+start = time.perf_counter()
+found_in_set = target in data_set
+time_set = time.perf_counter() - start
 
-def duzhky(n):
-  spysok = []
-
-  def perebir(ryadok, vidkryti, zakryti):
-    if len(ryadok) == n * 2:
-      spysok.append(ryadok)
-      return
-
-    if vidkryti < n:
-      perebir(ryadok + "(", vidkryti + 1, zakryti)
-
-    if zakryti < vidkryti:
-      perebir(ryadok + ")", vidkryti, zakryti + 1)
-
-  perebir("", 0, 0)
-  return spysok
-
-
-print(stepin(2, 10))
-print(duzhky(3))
+print(f"Пошук у list (O(N)): {time_list:.6f} сек")
+print(f"Пошук у set  (O(1)): {time_set:.8f} сек")
+print(f"Set швидший приблизно у {time_list / time_set:,.0f} разів")
