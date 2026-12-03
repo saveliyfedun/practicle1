@@ -1,48 +1,35 @@
-# Задача 9.1. Декомпозиція системи аналізу студентських оцінок
+def stepin(x, n):
+  if n == 0:
+    return 1
 
+  if n < 0:
+    return 1 / stepin(x, -n)
 
-def get_average(grades):
-  return sum(grades) / len(grades)
+  polovina = stepin(x, n // 2)
 
-
-def get_grade_letter(avg):
-  if avg >= 90:
-    return "A"
-  elif avg >= 75:
-    return "B"
-  elif avg >= 60:
-    return "C"
+  if n % 2 == 0:
+    return polovina * polovina
   else:
-    return "F"
+    return x * polovina * polovina
 
 
-def show_result(name, grades):
-  avg = get_average(grades)
-  letter = get_grade_letter(avg)
-  print(f"{name}: середній бал = {avg:.1f}, оцінка = {letter}")
+def duzhky(n):
+  spysok = []
+
+  def perebir(ryadok, vidkryti, zakryti):
+    if len(ryadok) == n * 2:
+      spysok.append(ryadok)
+      return
+
+    if vidkryti < n:
+      perebir(ryadok + "(", vidkryti + 1, zakryti)
+
+    if zakryti < vidkryti:
+      perebir(ryadok + ")", vidkryti, zakryti + 1)
+
+  perebir("", 0, 0)
+  return spysok
 
 
-show_result("Олег", [85, 90, 78])
-show_result("Анна", [95, 92, 98])
-show_result("Максим", [55, 60, 50])
-
-
-print("-" * 30)
-
-
-# Задача 9.2. Валідація та конвертація валют із контрактом (Preconditions)
-
-
-def convert_usd_to_uah(amount, rate):
-  # Контракт (передумови): сума і курс мають бути більші за 0
-  assert amount > 0, "Сума має бути більшою за 0"
-  assert rate > 0, "Курс має бути більшим за 0"
-
-  return round(amount * rate, 2)
-
-
-money = float(input("Введіть суму в доларах: "))
-course = 41.5
-
-result = convert_usd_to_uah(money, course)
-print("Сума в гривнях:", result)
+print(stepin(2, 10))
+print(duzhky(3))
